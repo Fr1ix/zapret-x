@@ -21,6 +21,7 @@ $script:MainScript = $PSCommandPath
 . (Join-Path $PSScriptRoot 'lib\doctor.ps1')
 . (Join-Path $PSScriptRoot 'lib\vpn.ps1')
 . (Join-Path $PSScriptRoot 'lib\tor.ps1')
+. (Join-Path $PSScriptRoot 'lib\ytfix.ps1')
 
 $AdminCommands = @('start','stop','restart','auto','try','install','uninstall','service','watchdog','clean','startall','stopall','startup','discordip')
 
@@ -103,6 +104,15 @@ function Invoke-Status {
     } else {
         Write-Info 'Telegram: прокси выключен'
     }
+
+    $yt = Get-YtFixInfo
+    if ($yt.Port) {
+        Write-Ok ("YouTube: кэш-маршрут работает, 127.0.0.1:$($yt.PortNumber)")
+    } elseif ($yt.Running) {
+        Write-Warn 'YouTube: процесс есть, порт не слушается'
+    } else {
+        Write-Info 'YouTube: кэш-маршрут выключен'
+    }
 }
 
 # ---------------------------------------------------------- запуск/остановка
@@ -177,10 +187,13 @@ function Start-Everything {
         $tgOk = (Start-TgProxy -Quiet:$Quiet)
     }
 
+    $ytOk = Start-YtFix -Quiet:$Quiet
+
     if (-not $Quiet) {
         Write-Host ''
         if ($bypassOk) { Write-Ok 'YouTube и Discord - обход работает' } else { Write-Err 'Обход не поднялся' }
         if ($tgOk) { Write-Ok 'Telegram - прокси работает' } else { Write-Err 'Telegram-прокси не поднялся' }
+        if ($ytOk) { Write-Ok 'YouTube - видео идёт через кэш провайдера' } else { Write-Warn 'YouTube-маршрут не поднялся - видео может не играть (меню 14)' }
         $i2 = Get-TgProxyInfo
         if ($tgOk -and $i2.Relays -eq 0 -and (Test-TgRelayProblem)) {
             Write-Host ''
@@ -191,7 +204,7 @@ function Start-Everything {
         $suite = Invoke-ProbeSuite -Quick
         Write-ProbeTable $suite
     }
-    return ($bypassOk -or $tgOk)
+    return ($bypassOk -or $tgOk -or $ytOk)
 }
 
 function Stop-Everything {
@@ -212,6 +225,7 @@ function Invoke-Startup {
         Start-WinwsConfig -ConfigPath $script:ActiveConf | Out-Null
     }
     if (-not (Get-TgProxyInfo).Running) { Start-TgProxy -Quiet | Out-Null }
+    if (-not (Get-YtFixInfo).Port) { Start-YtFix -Quiet | Out-Null }
     Write-Log 'Автозапуск: готово'
 }
 
@@ -582,6 +596,28 @@ function Show-Logs {
     }
 }
 
+# --------------------------------------------------------- YouTube-маршрут
+function Show-YtFixMenu {
+    while ($true) {
+        Show-YtFixStatus
+        Write-Host ''
+        Write-Host '  1. Включить маршрут и настроить браузер' -ForegroundColor Cyan
+        Write-Host '  2. Выключить маршрут'
+        Write-Host '  3. Проверить маршрут'
+        Write-Host '  4. Убрать настройку прокси из браузера'
+        Write-Host '  0. Назад' -ForegroundColor Gray
+        Write-Host ''
+        $ch = Read-Host '  Выбор'
+        switch ($ch) {
+            '1' { Start-YtFix | Out-Null }
+            '2' { Stop-YtFix }
+            '3' { if (Test-YtFixEndpoint) { Write-Ok 'Маршрут отвечает' } else { Write-Err 'Маршрут не отвечает - смотри лог' } }
+            '4' { Remove-YtFixZenProxy }
+            '0' { return }
+        }
+    }
+}
+
 # ------------------------------------------------------------------- меню
 function Show-MainMenu {
     while ($true) {
@@ -605,6 +641,10 @@ function Show-MainMenu {
         if ($tgInfo.Running -and $tgInfo.Relays -gt 0) { $tgTxt = 'Telegram: работает (релеи есть)'; $tgCol = 'Green' }
         elseif ($tgInfo.Running) { $tgTxt = 'Telegram: прокси есть, релеев нет'; $tgCol = 'Yellow' }
         Write-Host ('   ' + $tgTxt) -ForegroundColor $tgCol
+        $ytInfo = Get-YtFixInfo
+        if ($ytInfo.Port) { Write-Host '   YouTube: кэш-маршрут активен' -ForegroundColor Green }
+        elseif ($ytInfo.Running) { Write-Host '   YouTube: маршрут запускается' -ForegroundColor Yellow }
+        else { Write-Host '   YouTube: кэш-маршрут выключен' -ForegroundColor DarkGray }
         Write-Host ''
         Write-Host '    1. ЗАПУСТИТЬ ВСЁ (обход + Telegram)' -ForegroundColor Cyan
         Write-Host '    2. Остановить всё'
@@ -619,6 +659,7 @@ function Show-MainMenu {
         Write-Host '   11. Discord: подобрать рабочий IP'
         Write-Host '   12. Happ (VPN): открыть'
         Write-Host '   13. Tor (Snowflake): маршрут для видео'
+        Write-Host '   14. YouTube: кэш-маршрут (видео без тормозов)'
         Write-Host '    0. Выход' -ForegroundColor Gray
         Write-Host ''
         $ch = Read-Host '   Выбор'
@@ -641,6 +682,7 @@ function Show-MainMenu {
             '11' { Invoke-DiscordPin }
             '12' { Open-Happ | Out-Null }
             '13' { Start-Tor | Out-Null }
+            '14' { Show-YtFixMenu }
             '0' { return }
         }
         if ($Command -eq 'menu-once') { return }
@@ -739,6 +781,18 @@ switch ($Command.ToLower()) {
             'pac'    { New-TorPac }
             'status' { Show-TorStatus }
             default  { Show-TorStatus }
+        }
+    }
+    'ytfix'    {
+        switch ($Arg1) {
+            'start'  { Start-YtFix | Out-Null }
+            'stop'   { Stop-YtFix }
+            'status' { Show-YtFixStatus }
+            'test'   { if (Test-YtFixEndpoint) { Write-Ok 'Маршрут отвечает' } else { Write-Err 'Маршрут не отвечает - смотри лог' } }
+            'zen'    { Set-YtFixZenProxy | Out-Null }
+            'unzen'  { Remove-YtFixZenProxy }
+            'pac'    { New-YtFixPac; Write-Ok ('PAC: ' + $script:YtFixPac) }
+            default  { Show-YtFixStatus }
         }
     }
     'watchdog' { Invoke-Watchdog }

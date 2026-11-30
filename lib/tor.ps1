@@ -7,7 +7,7 @@
 $script:TorDir    = Join-Path $script:Root 'tools\tor'
 $script:TorExe    = Join-Path $script:TorDir 'tor\tor.exe'
 $script:TorConf   = '..\torrc-snowflake.txt'
-$script:TorPac    = Join-Path $script:ConfDir 'proxy.pac'
+$script:TorPac    = Join-Path $script:ConfDir 'proxy-tor.pac'
 $script:TorPort   = 9050
 
 function Get-TorInfo {

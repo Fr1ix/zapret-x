@@ -18,4 +18,4 @@ screen*.png
 *.bak
 *.tmp
 tools/tor/
-config/proxy.pac
+config/proxy-tor.pac
