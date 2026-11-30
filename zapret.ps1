@@ -20,6 +20,7 @@ $script:MainScript = $PSCommandPath
 . (Join-Path $PSScriptRoot 'lib\dns.ps1')
 . (Join-Path $PSScriptRoot 'lib\doctor.ps1')
 . (Join-Path $PSScriptRoot 'lib\vpn.ps1')
+. (Join-Path $PSScriptRoot 'lib\tor.ps1')
 
 $AdminCommands = @('start','stop','restart','auto','try','install','uninstall','service','watchdog','clean','startall','stopall','startup','discordip')
 
@@ -617,6 +618,7 @@ function Show-MainMenu {
         Write-Host '   10. Логи'
         Write-Host '   11. Discord: подобрать рабочий IP'
         Write-Host '   12. Happ (VPN): открыть'
+        Write-Host '   13. Tor (Snowflake): маршрут для видео'
         Write-Host '    0. Выход' -ForegroundColor Gray
         Write-Host ''
         $ch = Read-Host '   Выбор'
@@ -638,6 +640,7 @@ function Show-MainMenu {
             '10' { Show-Logs }
             '11' { Invoke-DiscordPin }
             '12' { Open-Happ | Out-Null }
+            '13' { Start-Tor | Out-Null }
             '0' { return }
         }
         if ($Command -eq 'menu-once') { return }
@@ -727,6 +730,15 @@ switch ($Command.ToLower()) {
             'stop'   { Stop-Happ }
             'status' { Show-HappStatus }
             default  { Show-HappStatus }
+        }
+    }
+    'tor'      {
+        switch ($Arg1) {
+            'start'  { Start-Tor | Out-Null }
+            'stop'   { Stop-Tor }
+            'pac'    { New-TorPac }
+            'status' { Show-TorStatus }
+            default  { Show-TorStatus }
         }
     }
     'watchdog' { Invoke-Watchdog }

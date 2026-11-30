@@ -62,6 +62,7 @@ Telegram идёт через встроенный MTProto-прокси: он в 
 | 10. Логи | Журнал работы |
 | 11. Discord: подобрать IP | Ищет рабочий адрес и прописывает в hosts — если Discord висит на «Starting…» |
 | 12. Happ (VPN): открыть | Для случаев, которые обход не лечит: блокировка по IP (видео YouTube). Открывает приложение, подключение — кнопкой внутри |
+| 13. Tor (Snowflake) | Бесплатный маршрут без аккаунта: поднимает Tor через WebRTC-мосты и готовит PAC-файл, чтобы через него шло только видео |
 
 ---
 
@@ -114,6 +115,7 @@ zapret.cmd dns on|off|status    DNS over HTTPS
 zapret.cmd tg status|start|stop|autostart|setpath
 zapret.cmd discordip            подобрать рабочий адрес для Discord
 zapret.cmd happ open|stop|status   VPN-приложение Happ (для блокировок по IP)
+zapret.cmd tor start|stop|pac|status   Tor через Snowflake-мосты (бесплатно, без аккаунта)
 zapret.cmd logs                 последние записи журнала
 zapret.cmd clean                остановить всё и почистить драйвер
 ```
