@@ -791,6 +791,7 @@ switch ($Command.ToLower()) {
             'test'   { if (Test-YtFixEndpoint) { Write-Ok 'Маршрут отвечает' } else { Write-Err 'Маршрут не отвечает - смотри лог' } }
             'zen'    { Set-YtFixZenProxy | Out-Null }
             'unzen'  { Remove-YtFixZenProxy }
+            'untrust'{ Remove-YtFixTrust; Remove-YtFixZenProxy; Write-Ok 'CA убран, настройки браузера возвращены' }
             'pac'    { New-YtFixPac; Write-Ok ('PAC: ' + $script:YtFixPac) }
             default  { Show-YtFixStatus }
         }

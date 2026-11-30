@@ -18,4 +18,11 @@ screen*.png
 *.bak
 *.tmp
 tools/tor/
+tools/yt-dlp.exe
 config/proxy-tor.pac
+
+# локальные сертификаты YtFix (генерируются на машине, приватный ключ не храним в git)
+tools/ytfix/*.pfx
+tools/ytfix/*.cer
+tools/ytfix/TestTls.*
+tools/ytfix/*-url.txt

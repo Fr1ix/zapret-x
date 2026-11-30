@@ -54,6 +54,16 @@ function FindProxyForURL(url, host) {
     Write-Info ('В браузере: Настройки -> Сеть -> Автоматическая настройка прокси -> ' + $pacUrl)
 }
 
+function Start-TorBackground {
+    <# Запускает Tor, не дожидаясь bootstrap (нужен как запасной путь для YouTube). #>
+    $i = Get-TorInfo
+    if (-not $i.Installed) { return $false }
+    if ($i.Running) { return $true }
+    Start-Process -FilePath $script:TorExe -ArgumentList '-f', $script:TorConf `
+        -WorkingDirectory (Join-Path $script:TorDir 'tor') -WindowStyle Hidden | Out-Null
+    return $true
+}
+
 function Start-Tor {
     param([int]$WaitSeconds = 90)
     $i = Get-TorInfo
