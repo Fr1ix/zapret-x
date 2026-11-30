@@ -49,11 +49,16 @@ Cloudflare. Адреса Discord выбирает случайно из пула
 
 2. **Адреса Discord прибиты к рабочему узлу Cloudflare через `hosts`.**
    Блок в файле `C:\Windows\System32\drivers\etc\hosts` между метками
-   `# === ZAPRET X discord ip pin begin/end ===`, 10 имён:
-   `discord.com`, `discord.gg`, `gateway.discord.gg`, `gateway-us-east1-d.discord.gg`,
-   `cdn.discordapp.com`, `discordapp.com`, `discordapp.net`, `media.discordapp.net`,
-   `discord.media`, `discordstatus.com`.
-   Бэкап исходного файла — `config\hosts.backup.txt`.
+   `# === ZAPRET X discord ip pin begin/end ===`.
+   Список имён лежит в `config\discord-pin-names.txt` (20 имён): сам Discord,
+   шлюзы, `cdn.discordapp.com`, `media.discordapp.net` и **image-хосты**
+   `images-ext-1.discordapp.net`, `images-ext-2.discordapp.net`,
+   `images.discordapp.net`. Бэкап исходного файла — `config\hosts.backup.txt`.
+
+   Image-хосты — именно то, из-за чего «некоторые картинки не загружались»:
+   они не были прибиты и резолвились на задушенные адреса
+   (`162.159.128.232` и соседние), поэтому большие вложения обрывались на ~16 КБ.
+   Теперь все запросы Discord на 443 идут на рабочий узел.
 
 3. **Почищен кэш клиента** (Cache, Code Cache, GPUCache, Dawn*, ShaderCache, Session Storage).
    Бэкап: `%APPDATA%\discord-cache-backup-<дата>`.
@@ -88,8 +93,8 @@ zapret.cmd discordip
 
 ## Ограничения
 
-- `hosts` не умеет wildcard. Адреса вида `c-*.discord.media` (голос) и
-  `images-ext-*.discordapp.net` (картинки) остаются на DNS, поэтому голос и часть
-  вложений могут иногда тупить. Текст, каналы, шлюз и основной интерфейс — работают.
+- `hosts` не умеет wildcard. Адреса вида `c-*.discord.media` (голос) остаются на DNS.
+  Image-хосты (`images-ext-*`, `images.discordapp.net`) уже в списке, поэтому картинки
+  и превью ссылок больше не режутся.
 - Если провайдер задушит вообще все адреса Cloudflare, останется только туннель
   (VPN или свой реле на Cloudflare Worker, как у Telegram-прокси).

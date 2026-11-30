@@ -1,0 +1,24 @@
+# Discord hostnames that must resolve to the working Cloudflare edge.
+# The ISP throttles most Cloudflare IPs after ~16 KB; one edge (the one the
+# client already uses for API/gateway) is not throttled. These names are
+# pinned to it in the Windows hosts file by discord-ipfix.ps1 / menu item 11.
+discord.com
+discord.gg
+gateway.discord.gg
+gateway-us-east1-a.discord.gg
+gateway-us-east1-b.discord.gg
+gateway-us-east1-c.discord.gg
+gateway-us-east1-d.discord.gg
+ptb.discord.com
+canary.discord.com
+updates.discord.com
+status.discord.com
+cdn.discordapp.com
+discordapp.com
+discordapp.net
+media.discordapp.net
+images-ext-1.discordapp.net
+images-ext-2.discordapp.net
+images.discordapp.net
+discord.media
+discordstatus.com

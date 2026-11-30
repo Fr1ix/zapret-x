@@ -27,18 +27,30 @@ $BEGIN = '# === ZAPRET X discord ip pin begin ==='
 $END   = '# === ZAPRET X discord ip pin end ==='
 
 # hostnames the Discord client actually resolves
-$pinNames = @(
-    'discord.com',
-    'discord.gg',
-    'gateway.discord.gg',
-    'gateway-us-east1-d.discord.gg',
-    'cdn.discordapp.com',
-    'discordapp.com',
-    'discordapp.net',
-    'media.discordapp.net',
-    'discord.media',
-    'discordstatus.com'
-)
+$namesFile = Join-Path $script:ConfDir 'discord-pin-names.txt'
+$pinNames = @()
+if (Test-Path -LiteralPath $namesFile) {
+    $pinNames = @(Get-Content -LiteralPath $namesFile -Encoding UTF8 |
+        ForEach-Object { $_.Trim() } |
+        Where-Object { $_ -and -not $_.StartsWith('#') })
+}
+if ($pinNames.Count -eq 0) {
+    $pinNames = @(
+        'discord.com',
+        'discord.gg',
+        'gateway.discord.gg',
+        'gateway-us-east1-d.discord.gg',
+        'cdn.discordapp.com',
+        'discordapp.com',
+        'discordapp.net',
+        'media.discordapp.net',
+        'images-ext-1.discordapp.net',
+        'images-ext-2.discordapp.net',
+        'images.discordapp.net',
+        'discord.media',
+        'discordstatus.com'
+    )
+}
 
 function Get-IPv4 {
     param([string]$Name)
