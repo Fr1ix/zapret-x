@@ -1,0 +1,19 @@
+# машинное состояние — у каждого своё, в репозиторий не идёт
+logs/
+config/active.conf
+config/active.json
+config/state.json
+config/results.json
+config/candidate-*.conf
+config/sweep*.conf
+config/dns-backup.json
+config/hosts.backup.txt
+
+# сторонние exe: качаются отдельно, см. README
+tg/*.exe
+
+# служебное
+*.log
+screen*.png
+*.bak
+*.tmp

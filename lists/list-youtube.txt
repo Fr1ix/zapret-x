@@ -1,0 +1,26 @@
+# ==========================================================
+#  YouTube / Google Video
+#  Поддомены учитываются автоматически (youtube.com -> www.youtube.com)
+# ==========================================================
+youtube.com
+youtu.be
+youtube-nocookie.com
+youtubekids.com
+youtubemusic.com
+youtubeeducation.com
+yt.be
+ytimg.com
+ytstatic.com
+yt3.ggpht.com
+yt4.ggpht.com
+ggpht.com
+googlevideo.com
+gvt1.com
+gvt2.com
+gvt3.com
+youtubei.googleapis.com
+youtube.googleapis.com
+youtube-ui.l.google.com
+yt-video-upload.l.google.com
+wide-youtube.l.google.com
+ytd-u2fapi.googleapis.com

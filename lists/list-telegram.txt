@@ -1,0 +1,16 @@
+# ==========================================================
+#  Telegram
+#  (для Desktop с tg-ws-proxy это не обязательно, но не мешает)
+# ==========================================================
+telegram.org
+telegram.me
+telegram.dog
+t.me
+telegra.ph
+telesco.pe
+tg.dev
+tdesktop.com
+telegram-cdn.org
+cdn-telegram.org
+comments.app
+tlgrm.eu

@@ -1,0 +1,24 @@
+# ==========================================================
+#  Общие ресурсы (кроме Ютуба/ДС/ТГ), которым тоже мешает DPI:
+#  Google, GitHub, OpenAI, Cloudflare DNS / ECH
+# ==========================================================
+google.com
+gstatic.com
+googleapis.com
+gmail.com
+recaptcha.net
+cloudflare.com
+cloudflare-dns.com
+cloudflare-ech.com
+encryptedsni.com
+cdnjs.cloudflare.com
+challenges.cloudflare.com
+github.com
+github.dev
+githubusercontent.com
+githubassets.com
+ghcr.io
+openai.com
+chatgpt.com
+oaistatic.com
+oaiusercontent.com

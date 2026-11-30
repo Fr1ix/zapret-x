@@ -1,0 +1,30 @@
+# ==========================================================
+#  Исключения: этим доменам обход НЕ применяется.
+#  Нужно, чтобы не ломать то, что и так работает (игры, стримы, банки).
+# ==========================================================
+pusher.com
+twitch.tv
+steampowered.com
+steamcommunity.com
+steamstatic.com
+steamusercontent.com
+nvidia.com
+marketplace.visualstudio.com
+gallery.vsassets.io
+gallerycdn.vsassets.io
+sberbank.ru
+sber.ru
+alfabank.ru
+tinkoff.ru
+tbank.ru
+vk.com
+vkvideo.ru
+mail.ru
+ok.ru
+yandex.ru
+yandex.net
+ya.ru
+wildberries.ru
+ozon.ru
+avito.ru
+gosuslugi.ru

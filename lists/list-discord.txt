@@ -1,0 +1,14 @@
+# ==========================================================
+#  Discord (сайт, клиент, CDN, gateway, голос)
+# ==========================================================
+discord.com
+discord.gg
+discord.media
+discord.dev
+discord.new
+discord.co
+discordstatus.com
+discordapp.com
+discordapp.net
+discordcdn.com
+discord-attachments-uploads-prd.storage.googleapis.com
