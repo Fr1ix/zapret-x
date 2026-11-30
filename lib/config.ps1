@@ -35,6 +35,16 @@ function New-StrategyConfig {
     }
     if ($dcLines.Count -eq 0) { $dcLines = @($Strategy.Tcp) }
 
+    # ------------- переопределение desync ТОЛЬКО для YouTube (файл-оверрайд)
+    $ytFile  = Join-Path $script:ConfDir 'youtube-tls-desync.txt'
+    $ytLines = @()
+    if (Test-Path -LiteralPath $ytFile) {
+        $ytLines = @(Get-Content -LiteralPath $ytFile |
+            ForEach-Object { $_.Trim() } |
+            Where-Object { $_ -ne '' -and -not $_.StartsWith('#') })
+    }
+    if ($ytLines.Count -eq 0) { $ytLines = @($Strategy.YtTcp) }
+
     # ---------------------------------------------------------- глобально
     $L.Add('--wf-tcp-out=80,443,2053,2083,2087,2096,8443')
     $L.Add('--wf-udp-out=443,3478-3481,19294-19344,50000-50100')
@@ -77,7 +87,7 @@ function New-StrategyConfig {
     $L.Add('--filter-tcp=443')
     $L.Add('--hostlist=' + $yt)
     $L.Add('--payload=tls_client_hello')
-    foreach ($d in $Strategy.YtTcp) { $L.Add('--lua-desync=' + $d) }
+    foreach ($d in $ytLines) { $L.Add('--lua-desync=' + $d) }
     $L.Add('--new')
 
     # ----------------------------------------------------------- Discord TLS

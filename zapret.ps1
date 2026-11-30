@@ -19,6 +19,7 @@ $script:MainScript = $PSCommandPath
 . (Join-Path $PSScriptRoot 'lib\tg.ps1')
 . (Join-Path $PSScriptRoot 'lib\dns.ps1')
 . (Join-Path $PSScriptRoot 'lib\doctor.ps1')
+. (Join-Path $PSScriptRoot 'lib\vpn.ps1')
 
 $AdminCommands = @('start','stop','restart','auto','try','install','uninstall','service','watchdog','clean','startall','stopall','startup','discordip')
 
@@ -615,6 +616,7 @@ function Show-MainMenu {
         Write-Host '    9. Диагностика'
         Write-Host '   10. Логи'
         Write-Host '   11. Discord: подобрать рабочий IP'
+        Write-Host '   12. Happ (VPN): открыть'
         Write-Host '    0. Выход' -ForegroundColor Gray
         Write-Host ''
         $ch = Read-Host '   Выбор'
@@ -635,6 +637,7 @@ function Show-MainMenu {
             }
             '10' { Show-Logs }
             '11' { Invoke-DiscordPin }
+            '12' { Open-Happ | Out-Null }
             '0' { return }
         }
         if ($Command -eq 'menu-once') { return }
@@ -718,6 +721,14 @@ switch ($Command.ToLower()) {
     }
     'logs'     { Show-Logs }
     'discordip'{ Invoke-DiscordPin }
+    'happ'     {
+        switch ($Arg1) {
+            'open'   { Open-Happ | Out-Null }
+            'stop'   { Stop-Happ }
+            'status' { Show-HappStatus }
+            default  { Show-HappStatus }
+        }
+    }
     'watchdog' { Invoke-Watchdog }
     'clean'    { Invoke-StopAll; Clear-WinDivertLeftover; Write-Ok 'Почищено' }
     default    { Show-MainMenu }

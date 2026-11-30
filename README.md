@@ -61,6 +61,7 @@ Telegram идёт через встроенный MTProto-прокси: он в 
 | 9. Диагностика | 13 проверок: драйвер, конфликты, VPN, антивирус, DNS, IPv6 |
 | 10. Логи | Журнал работы |
 | 11. Discord: подобрать IP | Ищет рабочий адрес и прописывает в hosts — если Discord висит на «Starting…» |
+| 12. Happ (VPN): открыть | Для случаев, которые обход не лечит: блокировка по IP (видео YouTube). Открывает приложение, подключение — кнопкой внутри |
 
 ---
 
@@ -112,6 +113,7 @@ zapret.cmd doctor               диагностика
 zapret.cmd dns on|off|status    DNS over HTTPS
 zapret.cmd tg status|start|stop|autostart|setpath
 zapret.cmd discordip            подобрать рабочий адрес для Discord
+zapret.cmd happ open|stop|status   VPN-приложение Happ (для блокировок по IP)
 zapret.cmd logs                 последние записи журнала
 zapret.cmd clean                остановить всё и почистить драйвер
 ```
